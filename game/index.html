@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide &amp; Talon — an open-hand card duel</title>
+<meta name="description" content="Read Captain Vex's face-up hand and intent, counter her lanes, chain suit combos, and clash.">
+<link rel="stylesheet" href="styles/table.css">
+<link rel="stylesheet" href="styles/cards.css">
+</head>
+<body>
+<main id="stage" aria-label="Tide and Talon card table">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> TIDE &amp; TALON</div>
+    <div id="round-banner">Round 1</div>
+    <div class="top-actions">
+      <button id="sound-btn" type="button" title="Toggle sound (M)">♪ Sound</button>
+      <button id="help-btn" type="button" title="How to play (H)">? Rules</button>
+      <button id="restart-btn" type="button" title="Restart duel (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="opponent-zone" class="zone">
+    <div class="duelist" id="opponent-panel"></div>
+    <div id="opponent-hand" class="hand hand-opponent" aria-label="Captain Vex hand, face up"></div>
+    <div id="intent" role="status"></div>
+  </section>
+
+  <section id="board" aria-label="Three clash lanes">
+    <div id="enemy-lanes" class="lane-row"></div>
+    <div id="clash-strip">
+      <span class="lane-tag">◀ WEST</span>
+      <div id="banner" role="status">Play cards, then CLASH!</div>
+      <span class="lane-tag">EAST ▶</span>
+    </div>
+    <div id="player-lanes" class="lane-row"></div>
+  </section>
+
+  <section id="player-zone" class="zone">
+    <div class="duelist" id="player-panel"></div>
+    <div id="player-hand" class="hand hand-player" aria-label="Your hand"></div>
+    <div id="controls">
+      <div id="energy" aria-label="Energy"></div>
+      <button id="clash-btn" type="button">⚔ CLASH! <kbd>Enter</kbd></button>
+      <div id="hint">Click a card, then a glowing lane · keys 1–6 + Q/W/E</div>
+    </div>
+  </section>
+
+  <div id="floaters" aria-hidden="true"></div>
+  <canvas id="confetti" width="1280" height="720" aria-hidden="true"></canvas>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-fan" aria-hidden="true">
+      <div class="fan-card suit-ember"><b>3</b><span>▲</span><i>Emberfox</i></div>
+      <div class="fan-card suit-tide"><b>2</b><span>●</span><i>Tide Serpent</i></div>
+      <div class="fan-card suit-star"><b>5</b><span>★</span><i>Star Roc</i></div>
+      <div class="fan-card suit-thorn"><b>4</b><span>◆</span><i>Thornback</i></div>
+    </div>
+    <h1>TIDE <span>&amp;</span> TALON</h1>
+    <p class="tagline">An open-hand card duel against Captain Vex.<br>
+    You can <b>see her whole hand</b> — read her intent, counter her lanes, chain suit combos.</p>
+    <div class="howto">
+      <div><b>1 · PLAY</b><span>Spend ◆ energy. Beasts go in 3 lanes; spells strike at once.</span></div>
+      <div><b>2 · COMBO</b><span>Two of a suit: +1/+1. Three suits: heal 3, draw 1.</span></div>
+      <div><b>3 · CLASH</b><span>Your beasts hit the lane opposite — empty lane means her face.</span></div>
+    </div>
+    <button id="start-btn" type="button">▶ &nbsp;START THE DUEL&nbsp; <kbd>Space</kbd></button>
+    <p class="fineprint">Drop Captain Vex from 30 ♥ to 0 before she drops you from 24 ♥ · mouse + keyboard · sound on ♪</p>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div id="end-emblem">★</div>
+    <h1 id="end-title">VICTORY!</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button">↻ &nbsp;DUEL AGAIN&nbsp; <kbd>R</kbd></button>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <h2>How the duel works</h2>
+    <ul>
+      <li><b>Open hands.</b> Captain Vex's cards and her glowing <b>intent</b> are face-up. Counter what she is about to do.</li>
+      <li><b>Lanes.</b> A beast attacks the beast opposite it; if that lane is empty it hits the duelist. Shield 🛡 soaks face damage first.</li>
+      <li><b>Suits.</b> <span class="suit-ember-text">▲ Ember</span> burns, <span class="suit-tide-text">● Tide</span> draws, <span class="suit-thorn-text">◆ Thorn</span> guards, <span class="suit-star-text">★ Star</span> shields.</li>
+      <li><b>Combos.</b> Play two cards of one suit in a turn: both gain +1/+1. Play three different suits: heal 3 and draw a card.</li>
+      <li><b>Energy.</b> You refill each round and gain +1 max energy, up to 6. Unspent energy is lost — spend it or lose it.</li>
+      <li><b>Keys.</b> 1–6 pick a card, Q/W/E choose a lane, Enter clashes, M mutes, R restarts.</li>
+    </ul>
+    <button id="help-close" type="button">Back to the table</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
